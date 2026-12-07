@@ -444,7 +444,14 @@ jobs:
   # same release when it finishes.
   release:
     name: Publish release
-    if: startsWith(github.ref, 'refs/tags/v') || inputs.release_tag != ''
+    # Publishes even when a macOS build didn't run: GitHub's Apple Silicon Macs
+    # are often short and cancel the job unstarted. Re-run the failed jobs of
+    # this run later and the missing macOS zips are added to the same release.
+    if: >-
+      always() &&
+      (startsWith(github.ref, 'refs/tags/v') || inputs.release_tag != '') &&
+      needs.linux-daemon.result == 'success' && needs.linux-qt.result == 'success' &&
+      needs.windows-qt.result == 'success' && needs.ubuntu1804.result == 'success'
     needs: [ linux-daemon, linux-qt, windows-qt, ubuntu1804, macos ]
     runs-on: ubuntu-22.04
     permissions:
@@ -475,6 +482,9 @@ jobs:
           z "flapxd-$TAG-ubuntu18.04-x86_64.zip" dist/flapxd-ubuntu18.04-x86_64 flapxd
           z "flapx-qt-$TAG-ubuntu18.04-x86_64.zip" dist/flapx-qt-ubuntu18.04-x86_64 flapx-qt
           for a in arm64 x86_64; do
+            if [ ! -f "dist/flapxd-macos-$a/flapxd" ] || [ ! -f "dist/flapx-qt-macos-$a/FlapX-Qt-macos-$a.dmg" ]; then
+              echo "::warning::no macOS $a build in this run; re-run the failed jobs to add it"; continue
+            fi
             chmod +x "dist/flapxd-macos-$a/flapxd"
             z "flapxd-$TAG-macos-$a.zip" "dist/flapxd-macos-$a" flapxd libs
             mv "dist/flapx-qt-macos-$a/FlapX-Qt-macos-$a.dmg" "dist/flapx-qt-macos-$a/FlapX-Qt-$TAG.dmg"
