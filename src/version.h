@@ -38,17 +38,20 @@ static const int DATABASE_VERSION = 70501;
 // network protocol versioning
 //
 
-// 210044 from FlapX 3.0.0.0: the first protocol version of its own since the
-// 2.x wallets (all of which, and the 2.9.x test builds, announce 210043), so a
-// later release can stop serving wallets older than 3.0 by raising
-// MIN_PEER_PROTO_VERSION. Old 2.x wallets accept 210044 and download from it.
-static const int PROTOCOL_VERSION = 210044;
+// 210043: every 2.x wallet (2.3.0.0 and older) and the 2.9.x test builds.
+// 210044: FlapX 3.0.0.x.  210045: FlapX 3.1.0.0, which stops talking to 2.x.
+// Policy: each release that raises this blocks wallets two protocol versions
+// back, so the next bump (210046) can raise MIN_PEER_PROTO_VERSION to 210045
+// and block 3.0.0.x.
+static const int PROTOCOL_VERSION = 210045;
 
 // intial proto version, to be increased after version/verack negotiation
 static const int INIT_PROTO_VERSION = 209;
 
-// disconnect from peers older than this proto version
-static const int MIN_PEER_PROTO_VERSION = 199999;
+// disconnect from peers older than this proto version: from 3.1.0.0, every
+// wallet older than 3.0 (210043 and below), so they can't hand us old forks or
+// stall our sync, and we don't spend connection slots on them
+static const int MIN_PEER_PROTO_VERSION = 210044;
 
 // nTime field added to CAddress, starting with this version;
 // if possible, avoid requesting addresses nodes older than this
