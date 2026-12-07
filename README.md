@@ -1,4 +1,4 @@
-FlapX 3.0.0.2
+FlapX 3.1.0.0
 =============
 
 FlapX 3.0 is the first full release of the modernised wallet: it builds and runs on
@@ -9,15 +9,28 @@ explorer, twelve themes and eleven languages.
 
 | Platform | Daemon | GUI wallet |
 |---|---|---|
-| Windows 64-bit | `flapxd-v3.0.0.2-win64.zip` | `flapx-qt-v3.0.0.2-win64.zip` |
-| Windows 32-bit | `flapxd-v3.0.0.2-win32.zip` | `flapx-qt-v3.0.0.2-win32.zip` |
-| macOS, Apple Silicon | `flapxd-v3.0.0.2-macos-arm64.zip` | `FlapX-Qt-v3.0.0.2-macos-arm64.zip` (.dmg inside) |
-| macOS, Intel | `flapxd-v3.0.0.2-macos-x86_64.zip` | `FlapX-Qt-v3.0.0.2-macos-x86_64.zip` (.dmg inside) |
-| Linux, Ubuntu 22.04+ / Debian 12+ | `flapxd-v3.0.0.2-linux-x86_64.zip` | `flapx-qt-v3.0.0.2-linux-x86_64.zip` |
-| Linux, Ubuntu 18.04+ | `flapxd-v3.0.0.2-ubuntu18.04-x86_64.zip` | `flapx-qt-v3.0.0.2-ubuntu18.04-x86_64.zip` |
+| Windows 64-bit (Windows 10+) | `flapxd-v3.1.0.0-win64.zip` | `flapx-qt-v3.1.0.0-win64.zip` |
+| Windows 32-bit | `flapxd-v3.1.0.0-win32.zip` | `flapx-qt-v3.1.0.0-win32.zip` |
+| macOS, Apple Silicon | `flapxd-v3.1.0.0-macos-arm64.zip` | `FlapX-Qt-v3.1.0.0-macos-arm64.zip` (.dmg inside) |
+| macOS, Intel | `flapxd-v3.1.0.0-macos-x86_64.zip` | `FlapX-Qt-v3.1.0.0-macos-x86_64.zip` (.dmg inside) |
+| Linux, Ubuntu 22.04+ / Debian 12+ | `flapxd-v3.1.0.0-linux-x86_64.zip` | `flapx-qt-v3.1.0.0-linux-x86_64.zip` |
+| Linux, Ubuntu 18.04+ | `flapxd-v3.1.0.0-ubuntu18.04-x86_64.zip` | `flapx-qt-v3.1.0.0-ubuntu18.04-x86_64.zip` |
 
 Every file is a .zip. The macOS daemon's zip also holds a `libs` folder it needs;
 keep it next to `flapxd`.
+
+## What's new in 3.1.0.0
+
+- **Wallets older than 3.0 are blocked.** Protocol version 210045; every 2.x wallet
+  (210043 and lower) is disconnected. If you or a service you use is still on 2.x,
+  upgrade now.
+- **Memory:** freed memory is handed back to the system after sync and every 30
+  minutes; the wallet file has its own `-walletcache` setting (default 25 MB) and the
+  block database keeps its full `-dbcache`.
+- **Windows 64-bit** is built with the Universal C Runtime: Windows 10+ (or 7/8.1
+  with update KB2999226; otherwise use the 32-bit build).
+
+Full notes: [doc/release-notes-3.1.0.0.md](doc/release-notes-3.1.0.0.md)
 
 ## What's new in 3.0.0.2
 
