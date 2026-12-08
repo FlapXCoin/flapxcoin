@@ -1970,6 +1970,16 @@ Sprawdź adres i spróbuj ponownie.</translation>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Czy pokazywać adresy FlapX na liście transakcji.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
+        <location filename="../forms/optionsdialog.ui" line="378"/>
+        <source>Show &amp;thousands separators in amounts</source>
+        <translation>Pokazuj separatory &amp;tysięcy w kwotach</translation>
+    </message>
+    <message>
+        <location filename="../forms/optionsdialog.ui" line="375"/>
+        <source>Group the digits of amounts in thousands (12,483,920.5) to make them easier to read. Amounts you type, export or copy stay plain.</source>
+        <translation>Grupuje cyfry kwot po tysiące (12,483,920.5), aby łatwiej je czytać. Kwoty wpisywane, eksportowane lub kopiowane pozostają bez separatorów.</translation>
+    </message>
+    <message>
         <location filename="../forms/optionsdialog.ui" line="388"/>
         <source>&amp;Display addresses in transaction list</source>
         <translation>&amp;Wyświetlaj adresy w liście transakcji</translation>

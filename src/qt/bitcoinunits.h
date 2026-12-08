@@ -40,10 +40,16 @@ public:
     static int amountDigits(int unit);
     //! Number of decimals left
     static int decimals(int unit);
+    //! Thousands separators: separatorDisplay follows the Settings > Display
+    //! choice (for amounts people read); separatorNever for amounts a program
+    //! or an input box reads back (amount fields, payment URIs, CSV export, copy)
+    enum SeparatorStyle { separatorDisplay, separatorNever };
     //! Format as string
-    static QString format(int unit, qint64 amount, bool plussign=false);
+    static QString format(int unit, qint64 amount, bool plussign=false, SeparatorStyle separators=separatorDisplay);
     //! Format as string (with unit)
-    static QString formatWithUnit(int unit, qint64 amount, bool plussign=false);
+    static QString formatWithUnit(int unit, qint64 amount, bool plussign=false, SeparatorStyle separators=separatorDisplay);
+    //! Show thousands separators (",") in displayed amounts (Settings > Display)
+    static void setThousandsSeparators(bool fShow);
     //! Parse string to coin amount
     static bool parse(int unit, const QString &value, qint64 *val_out);
     ///@}

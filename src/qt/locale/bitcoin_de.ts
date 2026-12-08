@@ -1960,6 +1960,16 @@ Bitte prüfen Sie die Adresse und versuchen Sie es erneut.</translation>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ob FlapX-Adressen in der Transaktionsliste angezeigt werden.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
+        <location filename="../forms/optionsdialog.ui" line="378"/>
+        <source>Show &amp;thousands separators in amounts</source>
+        <translation>&amp;Tausendertrennzeichen in Beträgen anzeigen</translation>
+    </message>
+    <message>
+        <location filename="../forms/optionsdialog.ui" line="375"/>
+        <source>Group the digits of amounts in thousands (12,483,920.5) to make them easier to read. Amounts you type, export or copy stay plain.</source>
+        <translation>Die Ziffern von Beträgen in Tausendergruppen anzeigen (12,483,920.5), damit sie leichter zu lesen sind. Eingegebene, exportierte oder kopierte Beträge bleiben ohne Trennzeichen.</translation>
+    </message>
+    <message>
         <location filename="../forms/optionsdialog.ui" line="388"/>
         <source>&amp;Display addresses in transaction list</source>
         <translation>Adressen im Transaktionsverlauf &amp;anzeigen</translation>

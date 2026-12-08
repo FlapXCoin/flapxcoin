@@ -59,6 +59,7 @@ void OptionsModel::Init()
     fMinimizeToTray = settings.value("fMinimizeToTray", false).toBool();
     fMinimizeOnClose = settings.value("fMinimizeOnClose", false).toBool();
     fCoinControlFeatures = settings.value("fCoinControlFeatures", false).toBool();
+    BitcoinUnits::setThousandsSeparators(settings.value("fThousandsSeparators", true).toBool());
     nTransactionFee = settings.value("nTransactionFee").toLongLong();
     nReserveBalance = settings.value("nReserveBalance").toLongLong();
     language = settings.value("language", "").toString();
@@ -201,6 +202,8 @@ QVariant OptionsModel::data(const QModelIndex & index, int role) const
             return settings.value("language", "");
         case CoinControlFeatures:
             return QVariant(fCoinControlFeatures);
+        case ThousandsSeparators:
+            return settings.value("fThousandsSeparators", true);
         default:
             return QVariant();
         }
@@ -306,6 +309,13 @@ bool OptionsModel::setData(const QModelIndex & index, const QVariant & value, in
             fCoinControlFeatures = value.toBool();
             settings.setValue("fCoinControlFeatures", fCoinControlFeatures);
             emit coinControlFeaturesChanged(fCoinControlFeatures);
+            }
+            break;
+        case ThousandsSeparators:
+            if (settings.value("fThousandsSeparators", true).toBool() != value.toBool()) {
+                settings.setValue("fThousandsSeparators", value.toBool());
+                BitcoinUnits::setThousandsSeparators(value.toBool());
+                emit displayUnitChanged(nDisplayUnit); // redraw every amount
             }
             break;
         default:

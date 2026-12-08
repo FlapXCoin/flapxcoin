@@ -1961,6 +1961,16 @@ Controleer het adres en probeer het opnieuw.</translation>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Of FlapX-adressen in de transactielijst getoond worden.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
+        <location filename="../forms/optionsdialog.ui" line="378"/>
+        <source>Show &amp;thousands separators in amounts</source>
+        <translation>&amp;Duizendtalscheidingstekens in bedragen tonen</translation>
+    </message>
+    <message>
+        <location filename="../forms/optionsdialog.ui" line="375"/>
+        <source>Group the digits of amounts in thousands (12,483,920.5) to make them easier to read. Amounts you type, export or copy stay plain.</source>
+        <translation>Groepeert de cijfers van bedragen per duizend (12,483,920.5) zodat ze makkelijker te lezen zijn. Bedragen die je typt, exporteert of kopieert blijven zonder scheidingstekens.</translation>
+    </message>
+    <message>
         <location filename="../forms/optionsdialog.ui" line="388"/>
         <source>&amp;Display addresses in transaction list</source>
         <translation>Toon a&amp;dressen in de transactielijst</translation>

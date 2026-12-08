@@ -1,4 +1,4 @@
-FlapX 3.1.0.0
+FlapX 3.1.0.1
 =============
 
 FlapX 3.0 is the first full release of the modernised wallet: it builds and runs on
@@ -9,15 +9,23 @@ explorer, twelve themes and eleven languages.
 
 | Platform | Daemon | GUI wallet |
 |---|---|---|
-| Windows 64-bit (Windows 10+) | `flapxd-v3.1.0.0-win64.zip` | `flapx-qt-v3.1.0.0-win64.zip` |
-| Windows 32-bit | `flapxd-v3.1.0.0-win32.zip` | `flapx-qt-v3.1.0.0-win32.zip` |
-| macOS, Apple Silicon | `flapxd-v3.1.0.0-macos-arm64.zip` | `FlapX-Qt-v3.1.0.0-macos-arm64.zip` (.dmg inside) |
-| macOS, Intel | `flapxd-v3.1.0.0-macos-x86_64.zip` | `FlapX-Qt-v3.1.0.0-macos-x86_64.zip` (.dmg inside) |
-| Linux, Ubuntu 22.04+ / Debian 12+ | `flapxd-v3.1.0.0-linux-x86_64.zip` | `flapx-qt-v3.1.0.0-linux-x86_64.zip` |
-| Linux, Ubuntu 18.04+ | `flapxd-v3.1.0.0-ubuntu18.04-x86_64.zip` | `flapx-qt-v3.1.0.0-ubuntu18.04-x86_64.zip` |
+| Windows 64-bit (Windows 10+) | `flapxd-v3.1.0.1-win64.zip` | `flapx-qt-v3.1.0.1-win64.zip` |
+| Windows 32-bit | `flapxd-v3.1.0.1-win32.zip` | `flapx-qt-v3.1.0.1-win32.zip` |
+| macOS, Apple Silicon | `flapxd-v3.1.0.1-macos-arm64.zip` | `FlapX-Qt-v3.1.0.1-macos-arm64.zip` (.dmg inside) |
+| macOS, Intel | `flapxd-v3.1.0.1-macos-x86_64.zip` | `FlapX-Qt-v3.1.0.1-macos-x86_64.zip` (.dmg inside) |
+| Linux, Ubuntu 22.04+ / Debian 12+ | `flapxd-v3.1.0.1-linux-x86_64.zip` | `flapx-qt-v3.1.0.1-linux-x86_64.zip` |
+| Linux, Ubuntu 18.04+ | `flapxd-v3.1.0.1-ubuntu18.04-x86_64.zip` | `flapx-qt-v3.1.0.1-ubuntu18.04-x86_64.zip` |
 
 Every file is a .zip. The macOS daemon's zip also holds a `libs` folder it needs;
 keep it next to `flapxd`.
+
+## What's new in 3.1.0.1
+
+- **Thousands separators** in the wallet window (12,483,920.5); turn them off in
+  Settings > Display. Display only: typed, exported and copied amounts and the RPC
+  stay plain.
+
+Full notes: [doc/release-notes-3.1.0.1.md](doc/release-notes-3.1.0.1.md)
 
 ## What's new in 3.1.0.0
 
