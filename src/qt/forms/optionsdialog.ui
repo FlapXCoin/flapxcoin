@@ -380,6 +380,16 @@
         </layout>
        </item>
        <item>
+        <widget class="QCheckBox" name="thousandsSeparators">
+         <property name="toolTip">
+          <string>Group the digits of amounts in thousands (12,483,920.5) to make them easier to read. Amounts you type, export or copy stay plain.</string>
+         </property>
+         <property name="text">
+          <string>Show &amp;thousands separators in amounts</string>
+         </property>
+        </widget>
+       </item>
+       <item>
         <widget class="QCheckBox" name="displayAddresses">
          <property name="toolTip">
           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Whether to show FlapX addresses in the transaction list or not.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>

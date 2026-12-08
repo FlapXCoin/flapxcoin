@@ -1961,6 +1961,16 @@ Please check the address and try again.</translation>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Whether to show FlapX addresses in the transaction list or not.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
+        <location filename="../forms/optionsdialog.ui" line="378"/>
+        <source>Show &amp;thousands separators in amounts</source>
+        <translation>Show &amp;thousands separators in amounts</translation>
+    </message>
+    <message>
+        <location filename="../forms/optionsdialog.ui" line="375"/>
+        <source>Group the digits of amounts in thousands (12,483,920.5) to make them easier to read. Amounts you type, export or copy stay plain.</source>
+        <translation>Group the digits of amounts in thousands (12,483,920.5) to make them easier to read. Amounts you type, export or copy stay plain.</translation>
+    </message>
+    <message>
         <location filename="../forms/optionsdialog.ui" line="388"/>
         <source>&amp;Display addresses in transaction list</source>
         <translation>&amp;Display addresses in transaction list</translation>

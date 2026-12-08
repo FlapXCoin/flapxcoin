@@ -449,7 +449,10 @@ QVariant TransactionTableModel::addressColor(const TransactionRecord *wtx) const
 
 QString TransactionTableModel::formatTxAmount(const TransactionRecord *wtx, bool showUnconfirmed) const
 {
-    QString str = BitcoinUnits::format(walletModel->getOptionsModel()->getDisplayUnit(), wtx->credit + wtx->debit);
+    // showUnconfirmed false: the export/copy text, read back by spreadsheets and
+    // programs, so no thousands separators
+    QString str = BitcoinUnits::format(walletModel->getOptionsModel()->getDisplayUnit(), wtx->credit + wtx->debit, false,
+                                       showUnconfirmed ? BitcoinUnits::separatorDisplay : BitcoinUnits::separatorNever);
     if(showUnconfirmed)
     {
         if(!wtx->status.countsForBalance)

@@ -1946,6 +1946,16 @@ Please check the address and try again.</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;是否在交易列表中显示 FlapX 地址。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
+        <location filename="../forms/optionsdialog.ui" line="378"/>
+        <source>Show &amp;thousands separators in amounts</source>
+        <translation>在金额中显示千位分隔符(&amp;T)</translation>
+    </message>
+    <message>
+        <location filename="../forms/optionsdialog.ui" line="375"/>
+        <source>Group the digits of amounts in thousands (12,483,920.5) to make them easier to read. Amounts you type, export or copy stay plain.</source>
+        <translation>将金额的数字按千位分组(12,483,920.5),更易阅读。输入、导出或复制的金额不带分隔符。</translation>
+    </message>
+    <message>
         <location filename="../forms/optionsdialog.ui" line="388"/>
         <source>&amp;Display addresses in transaction list</source>
         <translation>在交易清单中显示FlapX地址(&amp;D)</translation>

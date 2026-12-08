@@ -1961,6 +1961,16 @@ Lütfen adresi kontrol edip tekrar deneyin.</translation>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;İşlem listesinde FlapX adreslerinin gösterilip gösterilmeyeceği.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
+        <location filename="../forms/optionsdialog.ui" line="378"/>
+        <source>Show &amp;thousands separators in amounts</source>
+        <translation>Tutarlarda &amp;binlik ayırıcıları göster</translation>
+    </message>
+    <message>
+        <location filename="../forms/optionsdialog.ui" line="375"/>
+        <source>Group the digits of amounts in thousands (12,483,920.5) to make them easier to read. Amounts you type, export or copy stay plain.</source>
+        <translation>Tutarların basamaklarını binlik gruplar halinde gösterir (12,483,920.5), böylece daha kolay okunur. Yazdığınız, dışa aktardığınız veya kopyaladığınız tutarlar ayırıcısız kalır.</translation>
+    </message>
+    <message>
         <location filename="../forms/optionsdialog.ui" line="388"/>
         <source>&amp;Display addresses in transaction list</source>
         <translation>Muamele listesinde adresleri &amp;göster</translation>

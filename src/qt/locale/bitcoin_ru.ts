@@ -1974,6 +1974,16 @@ Please check the address and try again.</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Показывать ли адреса FlapX в списке транзакций.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
+        <location filename="../forms/optionsdialog.ui" line="378"/>
+        <source>Show &amp;thousands separators in amounts</source>
+        <translation>Показывать &amp;разделители тысяч в суммах</translation>
+    </message>
+    <message>
+        <location filename="../forms/optionsdialog.ui" line="375"/>
+        <source>Group the digits of amounts in thousands (12,483,920.5) to make them easier to read. Amounts you type, export or copy stay plain.</source>
+        <translation>Группировать цифры сумм по тысячам (12,483,920.5), чтобы их было легче читать. Вводимые, экспортируемые и копируемые суммы остаются без разделителей.</translation>
+    </message>
+    <message>
         <location filename="../forms/optionsdialog.ui" line="388"/>
         <source>&amp;Display addresses in transaction list</source>
         <translation>&amp;Показывать адреса в списке транзакций</translation>

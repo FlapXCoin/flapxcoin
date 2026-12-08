@@ -32,6 +32,7 @@ public:
         Language,          // QString
         CoinControlFeatures, // bool
         UseAltPort,        // bool
+        ThousandsSeparators, // bool
         OptionIDRowCount,
     };
 
