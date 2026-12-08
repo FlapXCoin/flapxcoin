@@ -25,11 +25,11 @@ on:
         required: false
         default: ''
 
-# A newer push to the same branch cancels a build that's still running;
-# release (tag) builds are never cancelled
+# A new commit cancels the older build of the same branch, but a release build
+# (tag, or release_tag given) has a group of its own and is never cancelled
 concurrency:
-  group: build-${{ github.ref }}
-  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+  group: build-${{ github.ref }}-${{ inputs.release_tag || 'ci' }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') && !inputs.release_tag }}
 
 permissions:
   contents: read
