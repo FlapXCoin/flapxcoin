@@ -1,0 +1,52 @@
+# GitHub's Apple Silicon Macs are often all busy, and the "macOS arm64" build
+# gets cancelled before it starts. Every hour this looks at the newest Build
+# run of each branch from the last two days and, if the only thing wrong with
+# it is that cancelled Apple Silicon job, re-runs it. For a release build the
+# Publish step runs again after it and adds the Apple Silicon zips to the same
+# release. Real build failures are left alone, and each run is retried at most
+# MAX_ATTEMPTS times.
+#
+# Scheduled workflows only run from the default branch (master). It can also
+# be started by hand from the Actions tab.
+name: Retry Apple Silicon build
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Re-run builds where only Apple Silicon was cancelled
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAX_ATTEMPTS: 12
+        run: |
+          set -euo pipefail
+          SINCE=$(date -u -d '2 days ago' +%Y-%m-%dT%H:%M:%SZ)
+          # newest completed Build run per branch, separately for pushes and for
+          # release builds started by hand (so a cancelled push run after a
+          # release doesn't hide the release); pull request runs are skipped
+          RUNS=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/build.yml/runs?status=completed&per_page=100&created=%3E$SINCE" \
+            --jq '[.workflow_runs[] | select(.event=="push" or .event=="workflow_dispatch")]
+                  | group_by([.head_branch, .event]) | map(max_by(.created_at)) | .[]
+                  | "\(.id) \(.run_attempt) \(.head_branch)/\(.event)"')
+          [ -z "$RUNS" ] && { echo "No recent builds."; exit 0; }
+          echo "$RUNS" | while read -r ID ATTEMPT BRANCH; do
+            JOBS=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$ID/jobs?per_page=50" \
+              --jq '[.jobs[] | select(.conclusion=="failure" or .conclusion=="cancelled" or .conclusion=="timed_out") | "\(.name)=\(.conclusion)"] | join(",")')
+            if [ "$JOBS" != "macOS arm64=cancelled" ]; then
+              echo "$BRANCH run $ID: nothing to retry (${JOBS:-all good})"; continue
+            fi
+            if [ "$ATTEMPT" -ge "$MAX_ATTEMPTS" ]; then
+              echo "$BRANCH run $ID: Apple Silicon still cancelled after $ATTEMPT attempts; giving up"; continue
+            fi
+            echo "$BRANCH run $ID: Apple Silicon was cancelled (attempt $ATTEMPT), re-running it"
+            gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$ID/rerun-failed-jobs" || echo "re-run request failed"
+          done
