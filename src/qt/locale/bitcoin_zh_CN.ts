@@ -2540,6 +2540,31 @@ Please check the address and try again.</source>
         <translation>已接收</translation>
     </message>
     <message>
+        <location filename="../rpcconsole.cpp" line="503"/>
+        <source>Try seed nodes</source>
+        <translation>尝试种子节点</translation>
+    </message>
+    <message>
+        <location filename="../rpcconsole.cpp" line="503"/>
+        <source>Connect to the FlapX seed nodes now instead of waiting: looks the seed servers up again and tries all of them at once (up to 1 minute).</source>
+        <translation>立即连接 FlapX 种子节点而不是等待:重新查询种子服务器并同时尝试全部(最长 1 分钟)。</translation>
+    </message>
+    <message>
+        <location filename="../rpcconsole.cpp" line="503"/>
+        <source>Try all known peers</source>
+        <translation>尝试所有已知节点</translation>
+    </message>
+    <message>
+        <location filename="../rpcconsole.cpp" line="503"/>
+        <source>Try every peer address this wallet knows (its peers file) now instead of waiting, many at a time, peers it has connected to before first, until the connection slots are full (up to 5 minutes).</source>
+        <translation>立即尝试本钱包已知的每个节点地址(其节点文件)而不是等待,同时尝试多个,优先之前连接过的,直到连接位已满(最长 5 分钟)。</translation>
+    </message>
+    <message>
+        <location filename="../rpcconsole.cpp" line="503"/>
+        <source>looking for peers...</source>
+        <translation>正在寻找节点...</translation>
+    </message>
+    <message>
         <location filename="../rpcconsole.cpp" line="524"/>
         <location filename="../rpcconsole.cpp" line="645"/>
         <source>Select a peer to see its details.</source>

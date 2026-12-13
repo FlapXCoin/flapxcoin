@@ -231,6 +231,26 @@ protected:
     // Select several addresses at once.
     void GetAddr_(std::vector<CAddress> &vAddr);
 
+    // FlapX: every address in the book, for "Try all known peers": ones we have
+    // connected to before first (most recent success first), then the rest,
+    // most recently heard of first.
+    std::vector<CAddress> GetAll()
+    {
+        std::vector<std::pair<std::pair<int64_t, int64_t>, CAddress> > vSort;
+        {
+            LOCK(cs);
+            for (std::map<int, CAddrInfo>::const_iterator it = mapInfo.begin(); it != mapInfo.end(); ++it)
+                vSort.push_back(std::make_pair(std::make_pair(it->second.nLastSuccess, (int64_t)it->second.nTime), (CAddress)it->second));
+        }
+        std::sort(vSort.begin(), vSort.end(),
+                  [](const std::pair<std::pair<int64_t, int64_t>, CAddress> &a,
+                     const std::pair<std::pair<int64_t, int64_t>, CAddress> &b) { return a.first > b.first; });
+        std::vector<CAddress> vAddr;
+        for (size_t i = 0; i < vSort.size(); i++)
+            vAddr.push_back(vSort[i].second);
+        return vAddr;
+    }
+
     // Mark an entry as currently-connected-to.
     void Connected_(const CService &addr, int64_t nTime);
 

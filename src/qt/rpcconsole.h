@@ -11,6 +11,7 @@ class ClientModel;
 class CNodeStats;
 class TrafficGraphWidget;
 class QTableWidget;
+class QPushButton;
 class QTextBrowser;
 class QLabel;
 class QWidget;
@@ -50,6 +51,9 @@ private slots:
     void showPeerDetails();
     /** Peers tab: right-click menu (Disconnect) */
     void showPeerMenu(const QPoint &pos);
+    void trySeedNodes();
+    void tryAllKnownPeers();
+    void updateFindPeersButton();
     /** Network Traffic tab: read the byte totals and feed the graph */
     void sampleTraffic();
 
@@ -79,6 +83,8 @@ private:
     // Peers tab
     QWidget *peersTab;
     QTableWidget *peerTable;
+    QPushButton *seedPeersButton;
+    QPushButton *allPeersButton;
     QTextBrowser *peerDetails;
     QLabel *peerSummary;
     std::vector<CNodeStats> *peerStats;
