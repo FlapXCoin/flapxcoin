@@ -2556,6 +2556,31 @@ Please check the address and try again.</translation>
         <translation>Received</translation>
     </message>
     <message>
+        <location filename="../rpcconsole.cpp" line="503"/>
+        <source>Try seed nodes</source>
+        <translation>Try seed nodes</translation>
+    </message>
+    <message>
+        <location filename="../rpcconsole.cpp" line="503"/>
+        <source>Connect to the FlapX seed nodes now instead of waiting: looks the seed servers up again and tries all of them at once (up to 1 minute).</source>
+        <translation>Connect to the FlapX seed nodes now instead of waiting: looks the seed servers up again and tries all of them at once (up to 1 minute).</translation>
+    </message>
+    <message>
+        <location filename="../rpcconsole.cpp" line="503"/>
+        <source>Try all known peers</source>
+        <translation>Try all known peers</translation>
+    </message>
+    <message>
+        <location filename="../rpcconsole.cpp" line="503"/>
+        <source>Try every peer address this wallet knows (its peers file) now instead of waiting, many at a time, peers it has connected to before first, until the connection slots are full (up to 5 minutes).</source>
+        <translation>Try every peer address this wallet knows (its peers file) now instead of waiting, many at a time, peers it has connected to before first, until the connection slots are full (up to 5 minutes).</translation>
+    </message>
+    <message>
+        <location filename="../rpcconsole.cpp" line="503"/>
+        <source>looking for peers...</source>
+        <translation>looking for peers...</translation>
+    </message>
+    <message>
         <location filename="../rpcconsole.cpp" line="524"/>
         <location filename="../rpcconsole.cpp" line="645"/>
         <source>Select a peer to see its details.</source>
