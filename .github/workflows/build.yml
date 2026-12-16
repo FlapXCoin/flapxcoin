@@ -517,3 +517,22 @@ jobs:
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' \
             | grep -v '\.zip$' | grep -v 'win32' \
             | while read -r f; do gh release delete-asset "$TAG" "$f" --repo "$GITHUB_REPOSITORY" -y; done
+
+  # The hourly "Retry Apple Silicon build" workflow stays switched off (so it
+  # doesn't post to Discord all day) and is only switched on here, when a push
+  # or release build ends with a macOS job cancelled. It switches itself off
+  # again once there is nothing left to retry.
+  wake-retry:
+    name: Switch on Apple Silicon retry
+    if: >-
+      always() && github.event_name != 'pull_request' &&
+      (needs.macos.result == 'cancelled' || needs.macos.result == 'failure')
+    needs: [ macos ]
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Enable the hourly retry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable retry-apple-silicon.yml --repo "$GITHUB_REPOSITORY"
