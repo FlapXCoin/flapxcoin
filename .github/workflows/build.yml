@@ -346,10 +346,19 @@ jobs:
           # runs short of machines and cancels the job unstarted: re-run it later
           - arch: arm64
             runner: macos-15
+            timeout: 90
+            cc: ccache clang
+            cxx: ccache clang++
+          # Homebrew stopped making Intel bottles, so everything here builds
+          # from source: skip ccache (it now pulls in llvm, rust and python)
+          # and allow the extra time
           - arch: x86_64
             runner: macos-15-intel
+            timeout: 240
+            cc: clang
+            cxx: clang++
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 90
+    timeout-minutes: ${{ matrix.timeout }}
     env:
       HOMEBREW_NO_AUTO_UPDATE: 1
       HOMEBREW_NO_INSTALL_UPGRADE: 1
@@ -359,7 +368,8 @@ jobs:
 
       - name: Install dependencies
         run: |
-          brew install boost openssl@3 berkeley-db@5 miniupnpc qrencode ccache dylibbundler
+          brew install boost openssl@3 berkeley-db@5 miniupnpc qrencode dylibbundler
+          if [ "${{ matrix.arch }}" = arm64 ]; then brew install ccache; fi
           if [ "${{ matrix.arch }}" = arm64 ]; then
             brew install qt@5
             echo "QTDIR=$(brew --prefix qt@5)" >> "$GITHUB_ENV"
@@ -385,7 +395,7 @@ jobs:
         run: |
           export CCACHE_DIR="$RUNNER_TEMP/ccache"
           cd src
-          make -f makefile.osx -j"$(sysctl -n hw.ncpu)" CC="ccache clang" CXX="ccache clang++"
+          make -f makefile.osx -j"$(sysctl -n hw.ncpu)" CC="${{ matrix.cc }}" CXX="${{ matrix.cxx }}"
           strip flapxd
           # Put the Homebrew libraries it needs in a libs folder next to it
           mkdir -p ../flapxd-macos/libs && cp flapxd ../flapxd-macos/
@@ -410,7 +420,7 @@ jobs:
           B="$(brew --prefix)"; Q="$QTDIR"
           DB="$(brew --prefix berkeley-db@5)"; SSL="$(brew --prefix openssl@3)"
           "$Q/bin/qmake" USE_UPNP=1 USE_QRCODE=1 NO_BOOST_SYSTEM_LIB=1 "CONFIG+=release" "CONFIG-=debug_and_release" \
-            "QMAKE_CC=ccache clang" "QMAKE_CXX=ccache clang++" "QMAKE_LINK=clang++" \
+            "QMAKE_CC=${{ matrix.cc }}" "QMAKE_CXX=${{ matrix.cxx }}" "QMAKE_LINK=clang++" \
             "QMAKE_LRELEASE=$Q/bin/lrelease" \
             "BOOST_INCLUDE_PATH=$B/include" "BOOST_LIB_PATH=$B/lib" \
             "BDB_INCLUDE_PATH=$DB/include" "BDB_LIB_PATH=$DB/lib" \
@@ -507,3 +517,22 @@ jobs:
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' \
             | grep -v '\.zip$' | grep -v 'win32' \
             | while read -r f; do gh release delete-asset "$TAG" "$f" --repo "$GITHUB_REPOSITORY" -y; done
+
+  # The hourly "Retry Apple Silicon build" workflow stays switched off (so it
+  # doesn't post to Discord all day) and is only switched on here, when a push
+  # or release build ends with a macOS job cancelled. It switches itself off
+  # again once there is nothing left to retry.
+  wake-retry:
+    name: Switch on Apple Silicon retry
+    if: >-
+      always() && github.event_name != 'pull_request' &&
+      (needs.macos.result == 'cancelled' || needs.macos.result == 'failure')
+    needs: [ macos ]
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Enable the hourly retry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable retry-apple-silicon.yml --repo "$GITHUB_REPOSITORY"
